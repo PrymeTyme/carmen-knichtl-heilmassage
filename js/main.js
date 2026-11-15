@@ -23,13 +23,17 @@ function switchTab(targetId) {
 
   if (mainNav && mainNav.classList.contains("open")) {
     mainNav.classList.remove("open");
-    if (navToggle) navToggle.setAttribute("aria-expanded", "false");
+    if (navToggle) {
+      navToggle.classList.remove("open");
+      navToggle.setAttribute("aria-expanded", "false");
+    }
   }
 }
 
 if (navToggle && mainNav) {
   navToggle.addEventListener("click", () => {
     const isOpen = mainNav.classList.toggle("open");
+    navToggle.classList.toggle("open", isOpen);
     navToggle.setAttribute("aria-expanded", isOpen);
   });
 }

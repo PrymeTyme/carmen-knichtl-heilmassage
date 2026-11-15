@@ -1,7 +1,7 @@
 :root {
-  --color-primary: #a2b089; /* Neues Salbei-Grün aus dem Logo-Hintergrund */
-  --color-primary-dark: #48503c; /* Dunkles Oliv der Spirallinien */
-  --color-accent-green: #6b7859; /* Ruhiges Naturgrün für Akzente */
+  --color-primary: #a2b089;
+  --color-primary-dark: #48503c;
+  --color-accent-green: #6b7859;
   --color-bg-light: #f6f7f3;
   --color-white: #ffffff;
   --color-text: #2c3026;
@@ -29,6 +29,14 @@ body {
   color: var(--color-text);
   background-color: var(--color-bg-light);
   line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+main {
+  flex: 1;
 }
 
 .container {
@@ -78,13 +86,50 @@ body {
   color: var(--color-primary-dark);
 }
 
+.main-nav a.active {
+  color: var(--color-primary-dark);
+  border-bottom: 2px solid var(--color-primary);
+  padding-bottom: 2px;
+}
+
+/* Animierter Burger-Button */
 .nav-toggle {
   display: none;
   background: none;
   border: none;
-  font-size: 1.6rem;
+  width: 40px;
+  height: 40px;
   cursor: pointer;
-  color: var(--color-text);
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0;
+  z-index: 110;
+}
+
+.burger-bar {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background-color: var(--color-text);
+  border-radius: 2px;
+  transition:
+    transform 0.3s ease,
+    opacity 0.25s ease;
+}
+
+.nav-toggle.open .burger-bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle.open .burger-bar:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.nav-toggle.open .burger-bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
 }
 
 /* Hero */
@@ -100,37 +145,56 @@ body {
   padding: 4.5rem 0 5.5rem;
 }
 
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 2.5rem;
+.hero-centered {
+  text-align: center;
+  padding: 3.5rem 0 5rem;
+}
+
+.hero-container-centered {
+  max-width: 750px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
   align-items: center;
 }
 
-.hero-kicker {
-  font-size: 1rem;
-  opacity: 0.92;
-  margin-bottom: 0.75rem;
+.hero-logo-wrapper {
+  margin-bottom: 1.5rem;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
 }
 
-.hero h1 {
-  font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 400;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  line-height: 1.2;
-  margin-bottom: 0.5rem;
+.hero-logo-img {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  opacity: 0.94;
+  -webkit-mask-image: radial-gradient(
+    circle at center,
+    black 68%,
+    transparent 98%
+  );
+  mask-image: radial-gradient(circle at center, black 68%, transparent 98%);
 }
 
-.hero-subtitle {
-  font-size: 1.25rem;
-  font-weight: 300;
+.hero-kicker-centered {
+  font-size: 1.05rem;
+  opacity: 0.95;
   margin-bottom: 2rem;
+  line-height: 1.6;
+  max-width: 650px;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 1rem;
 }
 
@@ -227,7 +291,7 @@ body {
   color: var(--color-text-muted);
 }
 
-/* Über mich & Checklisten (Grüne Häkchen) */
+/* Über mich & Checklisten */
 .about-grid {
   display: grid;
   grid-template-columns: 260px 1fr;
@@ -427,29 +491,7 @@ body {
 .site-footer {
   background: var(--color-primary);
   color: var(--color-white);
-  padding: 3.5rem 0 2rem;
-}
-
-.footer-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-  gap: 2rem;
-  padding-bottom: 2.5rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
-}
-
-.site-footer h3 {
-  font-weight: 500;
-  margin-bottom: 0.75rem;
-}
-
-.contact-list {
-  list-style: none;
-  margin-top: 1rem;
-}
-
-.contact-list li {
-  margin-bottom: 0.4rem;
+  padding: 1.75rem 0;
 }
 
 .site-footer a {
@@ -463,7 +505,6 @@ address {
 }
 
 .footer-bottom {
-  padding-top: 1.5rem;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -529,33 +570,63 @@ address {
 /* Responsive (Smartphones & Tablets) */
 @media (max-width: 768px) {
   .nav-toggle {
-    display: block;
+    display: inline-flex;
   }
 
+  /* Sanfte Ein- und Ausfahr-Animation für das Mobile-Menü */
   .main-nav {
-    display: none;
+    display: flex;
     position: absolute;
     top: 70px;
     left: 0;
     right: 0;
     background: var(--color-white);
     flex-direction: column;
-    padding: 1.25rem 4%;
-    border-bottom: 1px solid var(--color-border);
+    padding: 0 6%;
+    gap: 0.85rem;
+    border-bottom: 1px solid transparent;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+    transform: translateY(-8px);
+    transition:
+      max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 0.25s ease,
+      transform 0.3s ease,
+      padding 0.3s ease;
   }
 
   .main-nav.open {
-    display: flex;
+    max-height: 340px;
+    opacity: 1;
+    padding: 1.25rem 6%;
+    border-bottom-color: var(--color-border);
+    pointer-events: auto;
+    transform: translateY(0);
   }
 
-  .hero-grid,
+  /* Logo auf Mobile deutlich größer und präsenter machen */
+  .hero-centered {
+    padding: 2.25rem 0 4rem;
+  }
+
+  .hero-logo-wrapper {
+    margin-bottom: 1rem;
+    overflow: visible;
+  }
+
+  .hero-logo-img {
+    width: 112%;
+    max-width: none;
+    transform: scale(1.12);
+    transform-origin: center;
+    margin: 0.5rem auto;
+  }
+
   .about-grid {
     grid-template-columns: 1fr;
-  }
-
-  .hero h1 {
-    font-size: 1.75rem;
-    letter-spacing: 0.08em;
   }
 
   .voucher-banner {
@@ -576,68 +647,4 @@ address {
     text-align: center;
     padding: 1rem;
   }
-}
-body {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-main {
-  flex: 1;
-}
-
-.main-nav a.active {
-  color: var(--color-primary-dark);
-  border-bottom: 2px solid var(--color-primary);
-  padding-bottom: 2px;
-}
-
-.site-footer {
-  padding: 1.75rem 0;
-}
-
-/* Zentrierter Hero-Bereich für das PNG-Logo */
-.hero-centered {
-  text-align: center;
-  padding: 4rem 0 5rem;
-}
-
-.hero-container-centered {
-  max-width: 750px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.hero-logo-wrapper {
-  margin-bottom: 1.75rem;
-  position: relative;
-  display: inline-block;
-  border-radius: 12px;
-  overflow: hidden;
-}
-
-.hero-logo-img {
-  max-width: 100%;
-  height: auto;
-  display: block;
-  margin: 0 auto;
-  mix-blend-mode: initial;
-  opacity: 0.92;
-  -webkit-mask-image: radial-gradient(
-    circle at center,
-    black 65%,
-    transparent 98%
-  );
-  mask-image: radial-gradient(circle at center, black 75%, transparent 98%);
-}
-
-.hero-kicker-centered {
-  font-size: 1.05rem;
-  opacity: 0.95;
-  margin-bottom: 2rem;
-  line-height: 1.6;
-  max-width: 650px;
 }
