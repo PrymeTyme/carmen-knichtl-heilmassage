@@ -6,13 +6,16 @@ const parallaxLayers = document.querySelectorAll("[data-parallax-speed]");
 const prefersReducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)",
 ).matches;
+const isTouchDevice = window.matchMedia(
+  "(hover: none) and (pointer: coarse)",
+).matches;
 
 // 60-fps GPU-Parallax (funktioniert ruckelfrei auf Desktop & iOS)
 let parallaxTicking = false;
 
 function updateParallax() {
   parallaxTicking = false;
-  if (prefersReducedMotion) return;
+  if (prefersReducedMotion || isTouchDevice) return;
 
   const vh = window.innerHeight;
 
@@ -39,7 +42,7 @@ function requestParallaxUpdate() {
   }
 }
 
-if (!prefersReducedMotion && parallaxLayers.length > 0) {
+if (!prefersReducedMotion && !isTouchDevice && parallaxLayers.length > 0) {
   window.addEventListener("scroll", requestParallaxUpdate, { passive: true });
   window.addEventListener("resize", requestParallaxUpdate, { passive: true });
   updateParallax();

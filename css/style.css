@@ -148,11 +148,12 @@ main {
 /* Gemeinsamer GPU-beschleunigter Parallax-Hintergrund-Layer */
 .parallax-bg {
   position: absolute;
-  inset: -32% 0;
+  inset: -32% -2px;
   z-index: 0;
   background-size: cover;
   background-position: center;
   will-change: transform;
+  backface-visibility: hidden;
   pointer-events: none;
 }
 
@@ -200,7 +201,7 @@ main {
   background-color: var(--color-cream);
   padding: 5.5rem 0;
   text-align: center;
-  border-top: 1px solid rgba(72, 80, 60, 0.1);
+  margin-top: -1px;
 }
 
 .parallax-practice {
@@ -211,7 +212,7 @@ main {
 .practice-intro::after {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: -1px;
   z-index: 1;
   background: linear-gradient(
     rgba(249, 247, 242, 0.55),
@@ -265,6 +266,7 @@ main {
   background-color: #a3b18a;
   color: var(--color-white);
   padding: 1.35rem 0;
+  margin-top: -1px;
   box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.06);
 }
 
@@ -379,7 +381,8 @@ main {
   background-position: center 20%;
 }
 
-.home-about-overlay {
+.home-about-overlay,
+.about-hero-overlay {
   position: relative;
   z-index: 2;
   width: 100%;
@@ -390,7 +393,8 @@ main {
   );
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border-top: 1px solid rgba(255, 255, 255, 0.55);
+  border-top: none;
+  margin-bottom: -1px;
   padding: 2.5rem 0;
   text-align: center;
 }
@@ -737,6 +741,7 @@ main {
   background: var(--color-primary);
   color: var(--color-white);
   padding: 1.75rem 0;
+  margin-top: -1px;
 }
 
 .site-footer a {
@@ -913,5 +918,13 @@ address {
 
   .home-about-overlay {
     padding: 1.75rem 0;
+  }
+}
+/* Ruckelfreies natives Scrollen auf Touch-Geräten (iOS/Android) */
+@media (hover: none) and (pointer: coarse) {
+  .parallax-bg {
+    inset: 0;
+    will-change: auto;
+    transform: none !important;
   }
 }
