@@ -62,11 +62,20 @@ main {
 }
 
 .logo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
   text-decoration: none;
   color: var(--color-text);
   font-weight: 600;
   letter-spacing: 0.16em;
   font-size: 1.15rem;
+}
+
+.nav-logo-img {
+  height: 38px; /* Bei Bedarf auf 32px–44px anpassen */
+  width: auto;
+  display: block;
 }
 
 .main-nav {
