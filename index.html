@@ -10,6 +10,13 @@
       name="description"
       content="Heilmassage in Altach (Vorarlberg) – Carmen Knichtl. Klassische Massage, Lymphdrainage, Schröpfen, Faszien-, Fußreflexzonen-, Gua Sha &amp; Hot-Stone-Massage. Teil-Rückvergütung durch ÖGK &amp; Kassen."
     />
+    <!-- Google Font: Cormorant Garamond -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="css/style.css" />
     <link rel="icon" type="image/png" href="assets/img/logo.png" />
   </head>
@@ -40,87 +47,251 @@
     </header>
 
     <main>
-      <!-- 1. STARTSEITE -->
+      <!-- 1. STARTSEITE (Visitenkarten-Aufbau) -->
       <div id="start" class="content-section is-active">
-        <section class="hero hero-centered">
-          <div class="container hero-container-centered">
-            <!-- Großes, zentriertes Logo -->
+        <!-- A. Hero-Banner wie Visitenkarte (#a3b18a) -->
+        <section class="hero-card">
+          <div class="container hero-card-inner">
             <div class="hero-logo-wrapper">
               <img
                 src="assets/img/logo.png"
-                alt="Carmen Knichtl - Gewerbliche &amp; Freiberufliche Heilmasseurin"
+                alt="Carmen Knichtl – Gewerbliche &amp; Freiberufliche Heilmasseurin"
                 class="hero-logo-img"
               />
             </div>
+          </div>
+        </section>
 
-            <p class="hero-kicker-centered">
+        <!-- B. Heilmassagepraxis Carmen (#f9f7f2 + 60-fps Parallax-Foto) -->
+        <section class="practice-intro">
+          <div
+            class="parallax-bg parallax-practice"
+            data-parallax-speed="0.5"
+            aria-hidden="true"
+          ></div>
+          <div class="container practice-intro-inner">
+            <h1>Heilmassagepraxis Carmen</h1>
+            <blockquote class="practice-quote">
+              „Berührung ist die älteste Form der Therapie – und die
+              natürlichste Sprache des Körpers.“
+            </blockquote>
+            <p class="practice-sub">
               Jede Massage gestalte ich fachlich fundiert, respektvoll und
               nachvollziehbar – frei von starren Abläufen, ganz auf Sie und
               Ihren Körper abgestimmt.
             </p>
-
             <div class="hero-actions">
-              <a href="#kontakt" class="btn btn-white" data-tab="kontakt"
+              <a href="#kontakt" class="btn btn-primary" data-tab="kontakt"
                 >Termin vereinbaren</a
               >
               <a
                 href="#behandlungen"
-                class="btn btn-outline"
+                class="btn btn-outline-dark"
                 data-tab="behandlungen"
-                >Massagen entdecken</a
+                >Details zu den Therapien</a
               >
             </div>
           </div>
         </section>
 
-        <!-- Kassen-Banner -->
-        <div class="container">
-          <div class="info-banner">
-            <span class="badge-check" aria-hidden="true">✓</span>
+        <!-- C. Kassen-Rückvergütung (#a3b18a) -->
+        <section class="kassen-strip">
+          <div class="container kassen-strip-inner">
+            <span class="badge-check-white" aria-hidden="true">✓</span>
             <p>
               <strong>Teil-Rückvergütung durch ÖGK &amp; weitere Kassen</strong>
-              mit ärztlicher Verordnung möglich!
+              (SVS, BVAEB) mit ärztlicher Verordnung möglich!
             </p>
           </div>
-        </div>
+        </section>
 
-        <!-- Startseiten-Inhalt (Einführung & Überblick) -->
-        <section class="section">
+        <!-- D. Massagestile aufgelistet -->
+        <section class="section home-styles">
           <div class="container">
-            <div class="section-header">
-              <h2>Herzlich willkommen in meiner Praxis in Altach</h2>
+            <div class="section-header centered-header">
+              <h2>Meine Massagestile &amp; Therapien</h2>
               <p>
-                Ob gezielte Schmerztherapie nach ärztlicher Verordnung oder
-                wohltuende Auszeit vom Alltag: In ruhiger Atmosphäre nehme ich
-                mir Zeit für Ihr Anliegen.
+                Individuell abgestimmte Anwendungen für Regeneration,
+                Schmerzlinderung und nachhaltige Entspannung in Altach.
               </p>
             </div>
 
-            <div class="cards-grid">
-              <article class="card">
-                <h3>Individuelle Behandlung</h3>
-                <p>
-                  Vor jeder Sitzung besprechen wir Ihre aktuellen Beschwerden
-                  und stimmen die Grifftechniken exakt auf Ihre Tagesform ab.
-                </p>
+            <div class="styles-list-grid">
+              <article class="style-item">
+                <div class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M3 10c3-2.5 6-2.5 9 0s6 2.5 9 0" />
+                    <path d="M3 15c3-2.5 6-2.5 9 0s6 2.5 9 0" />
+                    <path d="M7 6c1.5-1 3.5-1 5 0" />
+                  </svg>
+                </div>
+                <div>
+                  <h3>
+                    Klassische Massage
+                    <span class="tag">Ganz- &amp; Teilkörper</span>
+                  </h3>
+                  <p>
+                    Gezielte Handgriffe von sanft bis kräftig zur Lösung von
+                    Muskelverspannungen und Förderung der Durchblutung.
+                  </p>
+                </div>
               </article>
 
-              <article class="card">
-                <h3>Kassen &amp; Verordnung</h3>
-                <p>
-                  Mit einer ärztlichen Überweisung zur Heilmassage können Sie
-                  die Honorarnote bei der ÖGK, SVS oder BVAEB zur
-                  Teil-Rückvergütung einreichen.
-                </p>
+              <article class="style-item">
+                <div class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M12 3.5C12 3.5 7 9.2 7 13a5 5 0 0 0 10 0c0-3.8-5-9.5-5-9.5z"
+                    />
+                    <path d="M10 14.5a2.5 2.5 0 0 0 2.5 1.5" />
+                  </svg>
+                </div>
+                <div>
+                  <h3>Manuelle Lymphdrainage</h3>
+                  <p>
+                    Sanfte Entstauungstherapie bei Schwellungen und Ödemen zur
+                    Aktivierung des Lymphflusses.
+                  </p>
+                </div>
               </article>
 
-              <article class="card">
-                <h3>Vielfältige Techniken</h3>
-                <p>
-                  Von klassischer Massage und manueller Lymphdrainage bis hin zu
-                  Faszienarbeit, Schröpfen, Gua Sha und Hot-Stone-Massage.
-                </p>
+              <article class="style-item">
+                <div class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M4 7c4 0 4 4 8 4s4-4 8-4" />
+                    <path d="M4 17c4 0 4-4 8-4s4 4 8 4" />
+                    <path d="M7 7v10M17 7v10" />
+                  </svg>
+                </div>
+                <div>
+                  <h3>Faszien-Massage</h3>
+                  <p>
+                    Löst Verklebungen im Bindegewebe für spürbar mehr
+                    Beweglichkeit und weniger Spannungsgefühl.
+                  </p>
+                </div>
               </article>
+
+              <article class="style-item">
+                <div class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M9 9.5C6.8 9.8 6 11.5 6.3 13.5c.3 1.8 1.5 3.2 1.5 5 0 2 1.2 3.5 3 3.5s3.2-1.3 3.4-3.3c.2-2.2 1.8-3.8 2-6.2.2-2-1.5-3.2-3.7-3-1.2.1-2.3.1-3.5 0z"
+                    />
+                    <circle cx="7.5" cy="6.2" r="1.4" />
+                    <circle cx="10.5" cy="5.5" r="1.1" />
+                    <circle cx="13.1" cy="6.0" r="0.95" />
+                    <circle cx="15.3" cy="6.9" r="0.8" />
+                    <circle cx="17.1" cy="8.2" r="0.65" />
+                    <path
+                      d="M10.5 12.5h.01M12.5 14.5h.01M11 18.5h.01"
+                      stroke-width="2.2"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <h3>Fußreflexzonenmassage</h3>
+                  <p>
+                    Stimuliert Reflexpunkte am Fuß, um Organe zu harmonisieren
+                    und Selbstheilungskräfte anzuregen.
+                  </p>
+                </div>
+              </article>
+
+              <article class="style-item">
+                <div class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M6 17h12" />
+                    <path d="M7 17v-4a5 5 0 0 1 10 0v4" />
+                    <circle cx="12" cy="6" r="2" />
+                    <path d="M12 14v-2" />
+                  </svg>
+                </div>
+                <div>
+                  <h3>Schröpfen</h3>
+                  <p>
+                    Vakuum-Anwendung zur intensiven Durchblutungsförderung und
+                    Lösung tief sitzender Muskelverhärtungen.
+                  </p>
+                </div>
+              </article>
+
+              <article class="style-item">
+                <div class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M6 18s-2-3-1-6c1-4 4-6 7-6 4 0 7 2 7 5s-2 8-5 10c-3 2-6-1-8-3z"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <h3>Gua Sha</h3>
+                  <p>
+                    Traditionelle Schabetechnik zur Anregung des Stoffwechsels
+                    und zum Lösen energetischer Blockaden.
+                  </p>
+                </div>
+              </article>
+
+              <article class="style-item">
+                <div class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <ellipse cx="12" cy="17.5" rx="7" ry="2.5" />
+                    <ellipse cx="12" cy="13" rx="5" ry="2" />
+                    <path
+                      d="M9.5 8.5c0-1 .8-1.5.8-2.5M14.5 8.5c0-1 .8-1.5.8-2.5"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <h3>Hot-Stone-Massage</h3>
+                  <p>
+                    Erhitzte Basaltsteine kombiniert mit klassischer Massage für
+                    tiefenwirksame Wärme und Ruhe.
+                  </p>
+                </div>
+              </article>
+
+              <article class="style-item">
+                <div class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <circle cx="8" cy="7" r="3" />
+                    <path d="M4 19v-2a4 4 0 0 1 4-4h0" />
+                    <circle cx="16" cy="7" r="3" />
+                    <path d="M20 19v-2a4 4 0 0 0-4-4h0" />
+                    <path d="M8 13c3 0 5 2 5 5v1" />
+                  </svg>
+                </div>
+                <div>
+                  <h3>Paarmassage <span class="tag">Auf Anfrage</span></h3>
+                  <p>
+                    Gleichzeitige Behandlung nebeneinander – ideal als
+                    gemeinsame Auszeit oder Geschenkidee.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- E. Über mich – Großes Porträtfoto mit 60-fps Parallax & transparentem Zitat-Banner -->
+        <section class="home-about-showcase" aria-label="Über mich">
+          <div
+            class="parallax-bg parallax-about"
+            data-parallax-speed="0.45"
+            aria-hidden="true"
+          ></div>
+          <div class="home-about-overlay">
+            <div class="container home-about-overlay-inner">
+              <span class="showcase-label">Über mich · Carmen Knichtl</span>
+              <blockquote>
+                „Unser Körper ist unser wichtigstes Fahrzeug durchs Leben. Unser
+                Alltag verlangt oft viel ab – umso wichtiger ist es, rechtzeitig
+                innezuhalten und aufzutanken.“
+              </blockquote>
+              <a href="#ueber-mich" class="showcase-link" data-tab="ueber-mich"
+                >Mehr über meinen Werdegang erfahren →</a
+              >
             </div>
           </div>
         </section>
@@ -130,7 +301,12 @@
       <section id="ueber-mich" class="section content-section">
         <div class="container about-grid">
           <div class="about-image">
-            <div class="image-placeholder">Porträtfoto folgt</div>
+            <img
+              src="assets/img/carmen.jpg"
+              alt="Carmen Knichtl – Heilmasseurin in Altach"
+              class="about-portrait"
+              loading="lazy"
+            />
           </div>
           <div class="about-text">
             <h2>Über mich</h2>
@@ -274,17 +450,18 @@
             <article class="card">
               <div class="card-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
-                  <!-- Fußsohle (Ballen, Fußgewölbe, Ferse) -->
                   <path
                     d="M9 9.5C6.8 9.8 6 11.5 6.3 13.5c.3 1.8 1.5 3.2 1.5 5 0 2 1.2 3.5 3 3.5s3.2-1.3 3.4-3.3c.2-2.2 1.8-3.8 2-6.2.2-2-1.5-3.2-3.7-3-1.2.1-2.3.1-3.5 0z"
                   />
-                  <!-- 5 Zehen (absteigend von Großzehe bis Kleinzehe) -->
                   <circle cx="7.5" cy="6.2" r="1.4" />
                   <circle cx="10.5" cy="5.5" r="1.1" />
                   <circle cx="13.1" cy="6.0" r="0.95" />
                   <circle cx="15.3" cy="6.9" r="0.8" />
                   <circle cx="17.1" cy="8.2" r="0.65" />
-                  <!-- Dezente Reflexpunkte auf der Fußsohle -->
+                  <path
+                    d="M10.5 12.5h.01M12.5 14.5h.01M11 18.5h.01"
+                    stroke-width="2.2"
+                  />
                 </svg>
               </div>
               <h3>Fußreflexzonenmassage</h3>
@@ -359,7 +536,7 @@
               <h3>Paarmassage <span class="tag">Auf Anfrage</span></h3>
               <ul
                 class="about-list"
-                style="margin-top: 1rem; font-size: 0.92rem"
+                style="margin-top: 1rem; font-size: 0.98rem"
               >
                 <li>
                   <span class="check-icon" aria-hidden="true">✓</span>
@@ -494,7 +671,7 @@
 
     <!-- Schlanker Footer -->
     <footer class="site-footer">
-      <div class="container footer-bottom" style="padding-top: 0; border: none">
+      <div class="container footer-bottom">
         <p>
           &copy; <span id="year"></span> Carmen Knichtl · Heilmasseurin in
           Altach
